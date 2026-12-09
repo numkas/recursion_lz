@@ -1,10 +1,10 @@
 a = "0123456789ABCDEF"#Вводим переменную(список) для знаечний чисел перевода, тк числа с 10 по 15 обозначаются буквами
-def convert_to_base(n, base):
+def perevod(n, base):
     if n < 0:#Проверка на отрицательно введенное число
-        return "-" + convert_to_base(-n, base)#Если да то переводим наше число n в отрицательное и приписываем минус
+        return "-" + perevod(-n, base)#Если да то переводим наше число n в отрицательное и приписываем минус
     if n < base:#А если все хорошо то 
         return a[n]#То возвращаем наше значение n в символами которые мы задали(n = 15 base = 16 то бахнет digits[15] = F)
-    return convert_to_base(n // base, base) + a[n % base]#А теперь возвращаем: convert_to_base(n // base, base)-целые числа от деления на басе, a[n % base]-остатки от деления и переводим их в наши обозначения заданные выше
+    return perevod(n // base, base) + a[n % base]#А теперь возвращаем: convert_to_base(n // base, base)-целые числа от деления на басе, a[n % base]-остатки от деления и переводим их в наши обозначения заданные выше
 #Вводы
 n = int(input("Введите целое число: "))
 base = int(input("Введите base: "))
@@ -12,4 +12,4 @@ base = int(input("Введите base: "))
 if base < 2 or base > 16:
     print("Ошибка: основание должно быть от 2 до 16")
 else:
-    print(convert_to_base(n, base))
+    print(perevod(n, base))
